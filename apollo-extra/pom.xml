@@ -25,6 +25,7 @@
         <dependency>
             <groupId>com.spotify</groupId>
             <artifactId>apollo-route</artifactId>
+            <scope>test</scope>
         </dependency>
         <dependency>
             <groupId>com.spotify</groupId>

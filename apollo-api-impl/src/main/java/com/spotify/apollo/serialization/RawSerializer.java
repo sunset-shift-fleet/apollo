@@ -39,12 +39,12 @@ public class RawSerializer implements Serializer {
   }
 
   public static ByteString serialize(Object o) {
-    if (o instanceof ByteString) {
-      return (ByteString) o;
+    if (o instanceof ByteString string) {
+      return string;
     }
 
-    if (o instanceof byte[]) {
-      return ByteString.of((byte[]) o);
+    if (o instanceof byte[] bytes) {
+      return ByteString.of(bytes);
     }
 
     throw new IllegalArgumentException("Can not handle " + o.getClass());

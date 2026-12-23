@@ -44,7 +44,7 @@ public class JsonSerializerMiddlewares {
   }
 
   private static <T> Response<ByteString> serialize(ObjectWriter objectWriter, Response<T> response){
-    if(!response.payload().isPresent()){
+    if(response.payload().isEmpty()){
       // Same as in com.spotify.apollo.route.Middlewares.serializePayload()
       // no payload, so this cast is safe to do
       //noinspection unchecked

@@ -207,7 +207,7 @@ class CodecEntityMiddleware implements EntityMiddleware {
 
   private <E> Either<Response<?>, E> deserialize(RequestContext rc, Class<? extends E> entityClass) {
     final Optional<ByteString> payloadOpt = rc.request().payload();
-    if (!payloadOpt.isPresent()) {
+    if (payloadOpt.isEmpty()) {
       return Either.left(Response.forStatus(
           Status.BAD_REQUEST
               .withReasonPhrase("Missing payload")));
@@ -231,7 +231,7 @@ class CodecEntityMiddleware implements EntityMiddleware {
     return response -> {
       final Optional<R> entityOpt = response.payload();
 
-      if (!entityOpt.isPresent()) {
+      if (entityOpt.isEmpty()) {
         //noinspection unchecked
         return (Response<ByteString>) response;
       }

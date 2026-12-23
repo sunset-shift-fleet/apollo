@@ -87,7 +87,7 @@ class RequestRunnableImpl implements RequestRunnable {
       return;
     }
 
-    if (!match.isPresent()) {
+    if (match.isEmpty()) {
       Collection<String> methods = applicationRouter.getMethodsForValidRules(request);
       if (methods.isEmpty()) {
         LOG.warn("not found {} {} {}", request.method(), request.uri(), NOT_FOUND);

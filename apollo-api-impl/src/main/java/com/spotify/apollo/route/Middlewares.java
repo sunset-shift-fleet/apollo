@@ -137,7 +137,7 @@ public final class Middlewares {
   private static <T> Response<ByteString> serializePayload(
       Serializer serializer, Request request, Response<T> response) {
 
-    if (!response.payload().isPresent()) {
+    if (response.payload().isEmpty()) {
       // no payload, so this cast is safe to do
       //noinspection unchecked
       return (Response<ByteString>) response;

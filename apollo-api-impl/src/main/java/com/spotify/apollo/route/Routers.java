@@ -45,11 +45,11 @@ public final class Routers {
     final List<Rule<Endpoint>> rules = new ArrayList<>();
 
     for (Object object : objects) {
-      if (object instanceof Route) {
+      if (object instanceof Route route1) {
         //noinspection unchecked
-        rules.add(RouteRuleBuilder.toRule((Route) object));
-      } else if (object instanceof RouteProvider) {
-        ((RouteProvider) object).routes()
+        rules.add(RouteRuleBuilder.toRule(route1));
+      } else if (object instanceof RouteProvider provider) {
+        provider.routes()
             .map(route -> route.withMiddleware(apolloDefaults()))
             .map(RouteRuleBuilder::toRule)
             .forEachOrdered(rules::add);

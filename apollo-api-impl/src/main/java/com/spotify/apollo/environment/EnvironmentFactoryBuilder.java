@@ -69,7 +69,7 @@ public final class EnvironmentFactoryBuilder {
    * @param configResolver  The config resolver to use.
    */
   public EnvironmentFactoryBuilder withConfigResolver(EnvironmentConfigResolver configResolver) {
-    checkState(!this.configResolver.isPresent(), "Configuration resolution already set");
+    checkState(this.configResolver.isEmpty(), "Configuration resolution already set");
 
     return new EnvironmentFactoryBuilder(backendDomain, client, closer, resolver,
                                          Optional.of(configResolver));
@@ -87,7 +87,7 @@ public final class EnvironmentFactoryBuilder {
    * @param configNode  The config object to use.
    */
   public EnvironmentFactoryBuilder withStaticConfig(Config configNode) {
-    checkState(!this.configResolver.isPresent(), "Configuration resolution already set");
+    checkState(this.configResolver.isEmpty(), "Configuration resolution already set");
 
     return new EnvironmentFactoryBuilder(backendDomain, client, closer, resolver,
                                          Optional.of(new StaticConfigResolver(configNode)));
@@ -105,7 +105,7 @@ public final class EnvironmentFactoryBuilder {
    * @param classLoader  The class loader to lazily load configuration from.
    */
   public EnvironmentFactoryBuilder withClassLoader(ClassLoader classLoader) {
-    checkState(!this.configResolver.isPresent(), "Configuration resolution already set");
+    checkState(this.configResolver.isEmpty(), "Configuration resolution already set");
 
     return new EnvironmentFactoryBuilder(backendDomain, client, closer, resolver,
                                          Optional.of(new LazyConfigResolver(classLoader)));

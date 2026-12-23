@@ -88,7 +88,7 @@ public final class ResponseMatchers {
     return new TypeSafeMatcher<Response<T>>() {
       @Override
       protected boolean matchesSafely(Response<T> item) {
-        return !item.header(header).isPresent();
+        return item.header(header).isEmpty();
       }
 
       @Override
@@ -113,7 +113,7 @@ public final class ResponseMatchers {
     return new TypeSafeMatcher<Response<T>>() {
       @Override
       protected boolean matchesSafely(Response<T> item) {
-        return !item.payload().isPresent();
+        return item.payload().isEmpty();
       }
 
       @Override
@@ -151,7 +151,7 @@ public final class ResponseMatchers {
       @Override
       protected void describeMismatchSafely(Response<? super T> item, Description mismatchDescription) {
         final Optional<? super T> payload = item.payload();
-        if (!payload.isPresent()) {
+        if (payload.isEmpty()) {
           mismatchDescription.appendText("there is no payload");
         } else {
           mismatchDescription.appendText("payload ");

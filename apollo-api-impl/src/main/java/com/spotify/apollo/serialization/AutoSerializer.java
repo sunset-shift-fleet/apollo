@@ -37,8 +37,8 @@ public class AutoSerializer implements Serializer {
   }
 
   public static okio.ByteString serialize(Object o) {
-    if (o instanceof okio.ByteString) {
-      return (okio.ByteString) o;
+    if (o instanceof okio.ByteString string) {
+      return string;
     }
 
     if (o instanceof String || o instanceof CharSequence) {

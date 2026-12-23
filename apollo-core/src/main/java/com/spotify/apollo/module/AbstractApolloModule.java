@@ -49,8 +49,8 @@ public abstract class AbstractApolloModule extends AbstractModule implements Apo
   @Override
   protected void install(final Module module) {
     super.install(module);
-    if (module instanceof ApolloModule) {
-      for (Key<?> key : ((ApolloModule) module).getLifecycleManaged()) {
+    if (module instanceof ApolloModule apolloModule) {
+      for (Key<?> key : apolloModule.getLifecycleManaged()) {
         manageLifecycle(key);
       }
     }
