@@ -479,12 +479,6 @@
                     <configuration>
                         <failOnWarning>true</failOnWarning>
                         <ignoreNonCompile>true</ignoreNonCompile>
-                        <ignoredNonTestScopedDependencies>
-                            <!-- apollo-test is a testing-helper library; these are intentionally compile scope -->
-                            <dependency>com.spotify.metrics:semantic-metrics-core::</dependency>
-                            <dependency>org.junit.jupiter:junit-jupiter-engine::</dependency>
-                            <dependency>org.junit.platform:junit-platform-engine::</dependency>
-                        </ignoredNonTestScopedDependencies>
                         <ignoredUnusedDeclaredDependencies>
                             <dependency>:junit-vintage-engine::</dependency>
                             <!-- dependency:analyze uses bytecode so it doesn't see annotations and constants -->
@@ -492,8 +486,6 @@
                             <dependency>:auto-service-annotations::</dependency>
                             <dependency>:auto-value-annotations::</dependency>
                             <dependency>javax.annotation:javax.annotation-api::</dependency>
-                            <!-- newer analyzer flags the jakarta.inject API that Guice needs at runtime -->
-                            <dependency>jakarta.inject:jakarta.inject-api::</dependency>
                             <dependency>com.google.code.findbugs:::</dependency>
                         </ignoredUnusedDeclaredDependencies>
                     </configuration>
