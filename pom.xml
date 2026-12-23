@@ -488,6 +488,12 @@
                             <dependency>javax.annotation:javax.annotation-api::</dependency>
                             <dependency>com.google.code.findbugs:::</dependency>
                         </ignoredUnusedDeclaredDependencies>
+                        <ignoredNonTestScopedDependencies>
+                            <!-- used by main code (ServiceHelper.MetricIdModule); bytecode analysis of Java 17 classes misses it -->
+                            <dependency>com.spotify.metrics:semantic-metrics-core::</dependency>
+                            <!-- used by apollo-extra main code (Middleware) -->
+                            <dependency>com.spotify:apollo-route::</dependency>
+                        </ignoredNonTestScopedDependencies>
                     </configuration>
                 </execution>
                 </executions>
