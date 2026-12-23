@@ -45,7 +45,7 @@ class ServiceSettingClient implements IncomingRequestAwareClient {
 
   @Override
   public CompletionStage<Response<ByteString>> send(Request request, Optional<Request> incoming) {
-    final Request withService = !request.service().isPresent()
+    final Request withService = request.service().isEmpty()
         ? request.withService(serviceName)
         : request;
 

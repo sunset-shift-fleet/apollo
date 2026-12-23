@@ -81,7 +81,7 @@ public class MetaInfoTracker {
   }
 
   private static String formatDocString(Optional<Route.DocString> docString) {
-    if (!docString.isPresent()) {
+    if (docString.isEmpty()) {
       return "Lacks DocString annotation.";
     }
 
